@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>김지우 · Portfolio</title>
-  <meta name="description" content="React·Spring Boot 웹 서비스 개발자 김지우의 포트폴리오 — 길봄, 도담, HobbyKit, 들락날룸, nagAI">
+  <meta name="description" content="React·Spring Boot 웹 서비스 개발자 김지우의 포트폴리오 — 길봄, 도담, Dva, HobbyKit, 들락날룸, nagAI">
   <meta property="og:title" content="김지우 · Portfolio">
   <meta property="og:description" content="React·Spring Boot 웹 서비스 개발자 김지우의 포트폴리오">
   <meta property="og:type" content="website">
@@ -61,7 +61,7 @@
       </div>
       <div class="skill-item">
         <div class="name">React · TypeScript<span class="lv"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3 / 5</span></div>
-        <p>관제 화면의 목록·필터·지도·상세 카드를 API와 연결하고, 실시간 알림(SSE)이 오면 화면을 다시 불러오게 만들었습니다. 서버 응답에 맞춘 TypeScript 타입으로 어긋남을 빌드 단계에서 잡았고, 필터 조건은 URL에 담아 새로고침해도 유지되게 했습니다. 화면 동작은 Playwright E2E 테스트로 확인했습니다. Redux·React Query 같은 상태 관리 라이브러리는 아직 써 보지 않았습니다.</p>
+        <p>관제 화면의 목록·필터·지도·상세 카드를 API와 연결하고, 실시간 알림(SSE)이 오면 화면을 다시 불러오게 만들었습니다. 서버 응답에 맞춘 TypeScript 타입으로 어긋남을 빌드 단계에서 잡았고, 필터 조건은 URL에 담아 새로고침해도 유지되게 했습니다. 화면 동작은 Playwright E2E 테스트로 확인했습니다. 서버 데이터는 TanStack React Query로 조회·저장·갱신을 나눠 다뤘습니다. Redux 같은 전역 상태 관리 라이브러리는 아직 써 보지 않았습니다.</p>
       </div>
       <div class="skill-item">
         <div class="name">Docker · Nginx · Jenkins · AWS EC2<span class="lv"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3 / 5</span></div>
@@ -105,6 +105,7 @@
     <ul class="index">
       <li><span class="when">2026.07 – 08 · 6주</span><span><a href="#gilbom">길봄</a> <span class="desc">— 점자블록 결함 관제 웹 · 우수상</span></span></li>
       <li><span class="when">2026.08 – 09 · 6주</span><span><a href="#dodam">도담</a> <span class="desc">— 청년 AI 금융 코치 앱</span></span></li>
+      <li><span class="when">2026.10 – 11</span><span><a href="#dva">Dva</a> <span class="desc">— AI 전화 택배 접수 관리자 웹 · 기업연계</span></span></li>
       <li><span class="when">2026.05 – 06 · 5주</span><span><a href="#hobbykit">HobbyKit</a> <span class="desc">— AI 취미 키트 추천 커머스 앱</span></span></li>
       <li><span class="when">2026.05 · 1주</span><span><a href="#roomtrade">들락날룸</a> <span class="desc">— 교육생 양도 마켓 웹</span></span></li>
       <li><span class="when">2025.03 – 06 · 3개월</span><span><a href="#nagai">nagAI</a> <span class="desc">— 웹캠 AI 집중력 관리 웹</span></span></li>
@@ -271,6 +272,72 @@ GitLab ──▶ Jenkins ──▶ 빌드·테스트 ──▶ 임시 기동 확
       </div>
     </article>
 
+    <!-- Dva -->
+    <article class="project" id="dva">
+      <h3>Dva — AI 전화 택배 접수 관리자 웹</h3>
+      <p class="tagline">고객이 전화로 말하면 AI 상담가가 택배를 접수하고, 운영자가 주문·통화·AI 상담가를 웹에서 관리하는 서비스</p>
+      <div class="row">
+        <dl class="facts">
+          <dt>기간</dt><dd>2026.10 – 11</dd>
+          <dt>구분</dt><dd>삼성청년SW·AI아카데미 기업연계 프로젝트</dd>
+          <dt>인원</dt><dd>6명</dd>
+          <dt>내 역할</dt><dd>FE — 주문·AI 상담가·기업/사원·관리자 권한·내 정보<br>AI 라이브 화면</dd>
+          <dt>기술</dt><dd>React 19, TypeScript, TanStack Query, React Router, Tailwind CSS, Vite, SSE</dd>
+          <dt>기여</dt><dd>프론트엔드 커밋 139 / 444 (31%, 머지 제외)</dd>
+        </dl>
+        <div class="main">
+          <h4>개요</h4>
+          <div class="overview-box">
+            <p><b>배경</b> 앱이나 웹으로 택배를 접수하기 어려운 사람도 전화는 쓸 수 있습니다. 다만 AI가 받은 주문은 빠지거나 틀린 정보를 사람이 확인하고 고칠 수 있어야 합니다.</p>
+            <p><b>목표</b> 운영자가 접수 내용을 안전하게 보정하고, 통화에 쓰는 AI 상담가의 프롬프트를 비교하며 바꿀 수 있게 합니다.</p>
+            <p class="kw">주문 접수·수정 · 엑셀 사원 등록 · 프롬프트 버전 비교 · 관리자 권한 · AI 통화 상태 라이브 화면</p>
+          </div>
+
+          <h4>역할과 핵심 기여</h4>
+          <ul>
+            <li><b>주문 접수·수정</b> — 목록, 수기 접수, 수정, 취소, 재접수를 실서버와 연결했습니다. 수정은 <b>바뀐 칸만</b> 보내고, 다른 관리자가 먼저 저장했으면 덮어쓰지 않고 최신 내용으로 다시 채웁니다. 배송비·제주 추가금 계산과 고객 자격별 결제 방식 제한도 넣었습니다.</li>
+            <li><b>AI 상담가 관리</b> — 프롬프트 수정, 버전 기록, 글자 단위 비교, 추가·삭제 화면을 만들었습니다. 저장하면 바로 통화에 반영된다고 오해하기 쉬워, 통화에 쓰는 상담가를 저장하면 반영 여부를 묻는 창을 띄웠습니다.</li>
+            <li><b>기업·사원 관리</b> — 엑셀·CSV로 사원을 올리면 기존 사원과 비교해 <b>신규·바뀜·변경 없음</b>을 먼저 보여 주고, 바뀌지 않은 줄은 보내지 않습니다.</li>
+            <li><b>관리자 권한·내 정보·로그인</b> — 관리자 활성화·비활성화, 비밀번호 변경, 로그인의 세션 쿠키 전환을 맡았습니다.</li>
+            <li><b>AI 라이브 화면</b> — 통화 중인 AI가 듣는지, 도구를 쓰는지, 말하는지를 캐릭터로 보여 주는 화면을 AI 서버에 추가했습니다. 외부에 보일 수 있어 이름·주소·연락처는 값 대신 항목 이름만 띄웁니다.</li>
+            <li><b>테스트</b> — 바뀐 칸 고르기, 배송비, 글자 비교, 엑셀 검사처럼 틀리면 안 되는 계산을 순수 함수로 떼어 테스트했습니다.</li>
+          </ul>
+
+          <h4>기술 선택과 구현</h4>
+          <div class="t-wrap">
+          <table class="t stack">
+            <thead><tr><th>기술</th><th>선택 이유 · 검토한 대안</th><th>구현</th></tr></thead>
+            <tbody>
+              <tr><td>바뀐 칸만 PATCH</td><td data-l="이유">AI와 여러 운영자가 다루는 주문이라, 낡은 화면의 값이 다른 사람의 수정을 되돌리면 안 됩니다.</td><td data-l="구현">변경분과 <code>expectedVersion</code>을 함께 전송, 409 <code>VERSION_CONFLICT</code>면 자동 덮어쓰기 없이 최신 내용 안내. 바뀐 게 없으면 저장 버튼을 끔</td></tr>
+              <tr><td>직접 구현한 LCS 비교</td><td data-l="이유">처음 만든 줄 단위 비교로는 긴 문단에서 어느 말이 바뀌었는지 찾기 어려웠습니다.</td><td data-l="구현">외부 라이브러리 없이 줄 단위로 맞춘 뒤 바뀐 묶음만 글자 단위로 다시 비교. 앞뒤 같은 글자는 떼어 계산량을 줄이고, 너무 큰 변경은 통째로 표시</td></tr>
+              <tr><td>폼 하나로 추가·수정</td><td data-l="이유">두 창의 칸과 검사 규칙이 같아, 따로 만들면 조금씩 어긋납니다.</td><td data-l="구현">데이터를 다 받은 뒤 처음 한 번만 칸을 채워, 입력 중 서버 값이 다시 와도 쓰던 글이 유지됨</td></tr>
+              <tr><td>AI 서버의 SSE 재사용</td><td data-l="이유">관리자 웹에 두면 다른 출처라 CORS와 백엔드 중계가 필요했습니다. <code>StaticFiles</code> mount는 라우터의 인증이 적용되지 않아 쓰지 않았습니다.</td><td data-l="구현">기존 인증 라우터에 경로만 추가하고, 폴더 밖 파일 접근은 404로 차단</td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h4>성과</h4>
+          <div class="t-wrap">
+          <table class="t">
+            <thead><tr><th>항목</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td>디자인 전면 교체</td><td>팀원이 전 화면을 새 디자인으로 다시 만들 때 주문·AI 상담가·기업·관리자·내 정보의 훅을 다시 쓸 수 있었음 (화면과 로직을 나눈 구조)</td></tr>
+              <tr><td>프롬프트 비교</td><td>줄 단위 → 직전 버전 기준 글자 단위</td></tr>
+              <tr><td>라이브 화면 이미지</td><td>캐릭터 PNG 5장 약 8.2MB → 0.87MB (첫 버전 기준, 256색 팔레트 압축)</td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h4>회고</h4>
+          <div class="retro">
+            <p><b>남은 한계</b> 서버에 견적 API가 없어 배송비 단가를 화면 코드에 뒀고, 테스트는 순수 함수 위주라 훅과 화면의 동작은 직접 확인해야 했습니다. 라이브 화면의 ‘말하는 중’도 서버 신호가 없어 마지막 글자 갱신 시각으로 추측합니다.</p>
+            <p><b>개선 방안</b> 요금 계산은 서버 API 한 곳으로 옮기고, 말하는 상태는 서버가 보내게 하며, 훅과 화면 테스트를 더하겠습니다.</p>
+            <p><b>배운 것</b> 화면에 보여 주려고 바꾼 값은 표시에만 쓰고, 서버에 보낼 값은 원본에서 가져와야 합니다.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
     <!-- HobbyKit -->
     <article class="project" id="hobbykit">
       <h3>HobbyKit — AI 취미 키트 추천 커머스</h3>
@@ -429,12 +496,25 @@ GitLab ──▶ Jenkins ──▶ 빌드·테스트 ──▶ 임시 기동 확
         </tbody>
       </table>
     </div>
+
+    <div class="case">
+      <h3>수정 창을 열기만 해도 값이 바뀌던 문제</h3>
+      <p class="where">Dva · 주문 수정 · 데이터 정합성</p>
+      <table class="t">
+        <tbody>
+          <tr><td>문제</td><td>리뷰에서 두 가지 지적을 받았습니다. 아무것도 고치지 않아도 수거 시각 <code>01:02:59</code>가 <code>01:02:00</code>으로 바뀐 것으로 잡혀 저장 버튼이 켜졌고, 결제 방식이 미정인 주문은 월정산으로 채워졌습니다.</td></tr>
+          <tr><td>원인</td><td>수거 시각은 분까지만 보여 주는 입력 칸의 값을 다시 서버 값으로 바꾸며 초를 잃었습니다. 결제 방식은 서버의 미정(<code>null</code>)이 타입에 없었고, <code>??</code>가 ‘미정’이라는 뜻 있는 값을 기본값으로 덮었습니다.</td></tr>
+          <tr><td>해결</td><td>① 사용자가 건드리지 않은 시각은 서버 원래 값 그대로 사용 — 분 단위로 비교하는 방법은 숨은 규칙이 생겨 택하지 않았습니다. ② 타입에 미정을 더하고 아무것도 고르지 않은 상태로 표시, 고르지 않으면 보내지 않음 ③ 최종 접수 조건에 결제 방식 추가</td></tr>
+          <tr><td>결과</td><td>결제 방식이 미정인 채 고르지 않으면 요청이 만들어지지 않는 것을 테스트로 고정했고, 두 수정 모두 최종 코드에 남았습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- 이력 -->
   <section class="sec about" id="about">
     <h2>교육 · 경력 · 활동</h2>
-    <div class="row"><span class="side">2026.01 – 재학 중</span><div><h3>삼성청년SW·AI아카데미 15기</h3><p>삼성전자·고용노동부 운영 SW 교육 과정. 상반기 925시간 동안 Java·Spring·DB·Android(240시간) 등을 배우며 교육 과정 프로젝트 2개(HobbyKit, 들락날룸)를 진행했고, 하반기에는 6주 팀 프로젝트 2개(길봄, 도담)를 진행했습니다.</p></div></div>
+    <div class="row"><span class="side">2026.01 – 재학 중</span><div><h3>삼성청년SW·AI아카데미 15기</h3><p>삼성전자·고용노동부 운영 SW 교육 과정. 상반기 925시간 동안 Java·Spring·DB·Android(240시간) 등을 배우며 교육 과정 프로젝트 2개(HobbyKit, 들락날룸)를 진행했고, 하반기에는 6주 팀 프로젝트 2개(길봄, 도담)와 기업연계 프로젝트(Dva)를 진행했습니다.</p></div></div>
     <div class="row"><span class="side">2025.08 – 2025.10</span><div><h3>인턴 · AI 챗봇 MVP 개발</h3><p>기존 웹 서비스와 연동되는 AI 챗봇 웹페이지를 프론트엔드·백엔드·배포까지 혼자 개발하고, 연동 서비스 개발자와 협의해 인터페이스를 설계했습니다. (보안서약으로 세부 내용 비공개)</p></div></div>
     <div class="row"><span class="side">2025.02 – 2025.11</span><div><h3>Teaching Assistant · Stony Brook CSE316</h3><p>React·Node.js·MySQL 풀스택 수업 조교로 두 학기 활동했고, 두 번째 학기에는 30여 명을 혼자 맡았습니다. 교수님이 과제를 공개하기 전에 직접 풀어 보며 헷갈리는 요구사항을 찾아 전달하는 일도 맡았습니다.</p></div></div>
     <div class="row"><span class="side">2025.01 – 2025.02</span><div><h3>Research Assistant · SUNY Korea</h3><p>도메인 시프트·샘플링 기법 관련 머신러닝 연구 보조</p></div></div>
