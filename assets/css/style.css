@@ -47,7 +47,7 @@ body {
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; height: auto; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--link); text-underline-offset: 3px; }
 b, strong { font-weight: 700; }
 code {
@@ -135,7 +135,7 @@ code {
 .project p { margin: 0 0 12px; }
 
 figure { margin: 28px 0 8px; }
-figure img { border: 1px solid var(--line); border-radius: 6px; }
+figure img, figure video { border: 1px solid var(--line); border-radius: 6px; }
 figcaption { font-size: .88rem; color: var(--faint); margin-top: 8px; }
 
 details { margin-top: 24px; }
